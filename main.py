@@ -1,58 +1,36 @@
 #!/usr/bin/env python3
-"""Write the strangest gift tag under the Christmas tree.
+"""The strangest gift tag under the Christmas tree.
 
-The tag is assembled from fragments so every beat of the joke stays
-visible in the source: a polite address line, an accusation with a
-date, the stump left behind, the scarf reframed as a warning, and
-the closing threat from the trees. Dependency-free and offline.
+Design notes (final round):
+- The sender is not a person but the tree farm itself, which flips a
+  cosy Christmas tag into a grievance letter from the forest.
+- "you took my brother in 2020, left the stump" gives the tree a
+  family, a date, and physical evidence, all in nine words.
+- The gift is a scarf: soft, ordinary, and exactly what a tree that
+  lost its brother to a saw would send as a cold little threat.
+- "We remember the saw" closes on collective memory rather than a
+  punchline, so the menace lingers after the laugh.
 """
 
 import os
 
-# --- Fragments of the tag -------------------------------------------
-ADDRESSEE = "To Dad,"
-SENDER = "from the tree farm:"
-ACCUSATION = "you took my brother in 2020,"
-EVIDENCE = "left the stump."
-GIFT = "This scarf is a warning."
-THREAT = "We remember the saw."
-
-FRAGMENTS = (ADDRESSEE, SENDER, ACCUSATION, EVIDENCE, GIFT, THREAT)
-
-MIN_CHARS = 1
-MAX_CHARS = 120
-
-
-def build_tag() -> str:
-    """Join the fragments into one single-line gift tag.
-
-    Order matters: address, sender, accusation, evidence, gift,
-    threat -- the politeness curdles beat by beat.
-    """
-    tag = " ".join(part.strip() for part in FRAGMENTS)
-    return " ".join(tag.split())  # collapse any stray double spaces
-
-
-def validate(tag: str) -> str:
-    """Enforce the competition limits: 1-120 chars, one line."""
-    if not (MIN_CHARS <= len(tag) <= MAX_CHARS):
-        raise ValueError(f"tag length {len(tag)} outside 1-120")
-    if "\n" in tag or "\r" in tag:
-        raise ValueError("tag must be a single line")
-    if not tag.strip():
-        raise ValueError("tag must not be blank")
-    tag.encode("utf-8")  # must be valid UTF-8 text
-    return tag
+TAG = (
+    "To Dad, from the tree farm: you took my brother in 2020, "
+    "left the stump. This scarf is a warning. We remember the saw."
+)
 
 
 def main() -> None:
-    tag = validate(build_tag())
-    out_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
-    parent = os.path.dirname(out_path)
-    if parent:
-        os.makedirs(parent, exist_ok=True)
-    with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(tag + "\n")
+    # Revision: guard the exact tag length so a stray edit to the
+    # wording fails loudly instead of silently changing the entry.
+    assert len(TAG) == 118, len(TAG)
+    text = TAG + "\n"
+    out_path = os.environ.get("ENTRY_OUTPUT")
+    if out_path:
+        with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+    else:
+        print(TAG)
 
 
 if __name__ == "__main__":
