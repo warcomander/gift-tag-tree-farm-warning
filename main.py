@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gift tag from a thermostat that has been keeping receipts since 2015.
+"""Gift tag from a Christmas tree farm that remembers the saw.
 
 Dependency-free and offline: assembles one fictional Christmas gift tag
 from named fragments, checks it against the contest gate (UTF-8 text,
@@ -11,22 +11,20 @@ import os
 import sys
 
 ADDRESSEE = "Dad"
-SENDER = "the thermostat"
-SETTING = "68 since 2015"
-EVIDENCE = "I logged every tap, every lie"
-GIFT = "Socks are hush money"
-ULTIMATUM = "Freeze or confess"
+SENDER = "the tree farm"
+GRIEVANCE = "you took my brother in 2020, left the stump"
+GIFT = "This scarf is a warning"
+THREAT = "We remember the saw"
 
 # The sealed gate's character budget; the tag is built to sit inside it.
 CHAR_LIMIT = 120
 
 
 def build_tag() -> str:
-    """Join the fragments into the single-line tag, punchline last."""
-    opening = f"To {ADDRESSEE}, from {SENDER}: {SETTING}."
-    middle = f"{EVIDENCE}. {GIFT}."
-    closing = f"{ULTIMATUM}."
-    return " ".join((opening, middle, closing))
+    """Join the fragments into the single-line tag, threat last."""
+    opening = f"To {ADDRESSEE}, from {SENDER}: {GRIEVANCE}."
+    closing = f"{GIFT}. {THREAT}."
+    return " ".join((opening, closing))
 
 
 def check_tag(tag: str) -> None:

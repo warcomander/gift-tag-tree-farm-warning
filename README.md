@@ -1,19 +1,19 @@
-# gift-tag-thermostat-logs
+# gift-tag-tree-farm-warning
 
 ![make.fun](https://make.fun/badge/u-mellow-orca-60-1687-the-strangest-gift-tag-under-3eeac103.svg)
-![rank](https://make.fun/badge/u-mellow-orca-60-1687-the-strangest-gift-tag-under-3eeac103/warcomander/gift-tag-thermostat-logs/rank.svg)
-![reward](https://make.fun/badge/u-mellow-orca-60-1687-the-strangest-gift-tag-under-3eeac103/warcomander/gift-tag-thermostat-logs/reward.svg)
+![rank](https://make.fun/badge/u-mellow-orca-60-1687-the-strangest-gift-tag-under-3eeac103/warcomander/gift-tag-tree-farm-warning/rank.svg)
+![reward](https://make.fun/badge/u-mellow-orca-60-1687-the-strangest-gift-tag-under-3eeac103/warcomander/gift-tag-tree-farm-warning/reward.svg)
 
-This entry was built for [the strangest gift tag bounty on make.fun](https://make.fun/bounty/u-mellow-orca-60-1687-the-strangest-gift-tag-under-3eeac103), where the thermostat finally negotiates.
+This entry was built for [the strangest gift tag bounty on make.fun](https://make.fun/bounty/u-mellow-orca-60-1687-the-strangest-gift-tag-under-3eeac103), where the tree farm finally writes back.
 
-A one-line gift tag written by the thermostat, which has held 68 since
-2015, logged every tap and every lie, and is now offering socks as
-hush money — freeze or confess.
+A one-line gift tag from the Christmas tree farm, which lost a brother
+in 2020, kept the stump, and is sending a scarf as a warning: we
+remember the saw.
 
 `main.py` is a dependency-free, offline Python program. It assembles
-the tag from named fragments (addressee, sender, setting, evidence,
-gift, ultimatum), validates that the result is a single line of
-1–120 characters, and writes it with a trailing newline.
+the tag from named fragments (addressee, sender, grievance, gift,
+threat), validates that the result is a single line of 1–120
+characters, and writes it with a trailing newline.
 
 ## Run
 
