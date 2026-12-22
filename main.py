@@ -1,58 +1,59 @@
 #!/usr/bin/env python3
-"""Gift tag from a Christmas tree farm that remembers the saw.
+"""Write the strangest gift tag under the Christmas tree.
 
-Dependency-free and offline: assembles one fictional Christmas gift tag
-from named fragments, checks it against the contest gate (UTF-8 text,
-1-120 characters, one line, not only white space), and writes it to
-/output/entry.txt (or $ENTRY_OUTPUT when set, for local runs).
+The tag is assembled from fragments so every beat of the joke stays
+visible in the source: a polite address line, an accusation with a
+date, the stump left behind, the scarf reframed as a warning, and
+the closing threat from the trees. Dependency-free and offline.
 """
 
 import os
-import sys
 
-ADDRESSEE = "Dad"
-SENDER = "the tree farm"
-GRIEVANCE = "you took my brother in 2020, left the stump"
-GIFT = "This scarf is a warning"
-THREAT = "We remember the saw"
+# --- Fragments of the tag -------------------------------------------
+ADDRESSEE = "To Dad,"
+SENDER = "from the tree farm:"
+ACCUSATION = "you took my brother in 2020,"
+EVIDENCE = "left the stump."
+GIFT = "This scarf is a warning."
+THREAT = "We remember the saw."
 
-# The sealed gate's character budget; the tag is built to sit inside it.
-CHAR_LIMIT = 120
+FRAGMENTS = (ADDRESSEE, SENDER, ACCUSATION, EVIDENCE, GIFT, THREAT)
+
+MIN_CHARS = 1
+MAX_CHARS = 120
 
 
 def build_tag() -> str:
-    """Join the fragments into the single-line tag, threat last."""
-    opening = f"To {ADDRESSEE}, from {SENDER}: {GRIEVANCE}."
-    closing = f"{GIFT}. {THREAT}."
-    return " ".join((opening, closing))
+    """Join the fragments into one single-line gift tag.
+
+    Order matters: address, sender, accusation, evidence, gift,
+    threat -- the politeness curdles beat by beat.
+    """
+    tag = " ".join(part.strip() for part in FRAGMENTS)
+    return " ".join(tag.split())  # collapse any stray double spaces
 
 
-def check_tag(tag: str) -> None:
-    """Fail loudly if the tag would fail the sealed gate."""
-    if not 1 <= len(tag) <= CHAR_LIMIT:
-        raise ValueError(f"tag is {len(tag)} characters, gate allows 1-{CHAR_LIMIT}")
-    if not tag.strip():
-        raise ValueError("tag is only white space")
+def validate(tag: str) -> str:
+    """Enforce the competition limits: 1-120 chars, one line."""
+    if not (MIN_CHARS <= len(tag) <= MAX_CHARS):
+        raise ValueError(f"tag length {len(tag)} outside 1-120")
     if "\n" in tag or "\r" in tag:
         raise ValueError("tag must be a single line")
-    tag.encode("utf-8")  # raises if not encodable as UTF-8
+    if not tag.strip():
+        raise ValueError("tag must not be blank")
+    tag.encode("utf-8")  # must be valid UTF-8 text
+    return tag
 
 
-def output_path() -> str:
-    return os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
-
-
-def main() -> int:
-    tag = build_tag()
-    check_tag(tag)
-    path = output_path()
-    parent = os.path.dirname(path)
+def main() -> None:
+    tag = validate(build_tag())
+    out_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
+    parent = os.path.dirname(out_path)
     if parent:
         os.makedirs(parent, exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(tag + "\n")
-    return 0
+    with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(tag + "\n")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
